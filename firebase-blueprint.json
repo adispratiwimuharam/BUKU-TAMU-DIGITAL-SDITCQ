@@ -1,0 +1,243 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Akun administrator dan staf tata usaha sekolah.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "enum": ["super_admin", "admin_tu"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "username", "email", "role", "active", "createdAt", "updatedAt"]
+    },
+    "StaffInvite": {
+      "title": "StaffInvite",
+      "description": "Daftar undangan email staf admin untuk aktivasi hak akses otomatis.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 150 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "username": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "enum": ["super_admin", "admin_tu"] },
+        "active": { "type": "boolean" },
+        "invitedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "username", "role", "active", "invitedBy", "createdAt", "updatedAt"]
+    },
+    "SchoolSetting": {
+      "title": "SchoolSetting",
+      "description": "Identitas resmi dan konfigurasi tampilan sekolah SDIT/SMPIT Cahaya Qurani.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "foundationName": { "type": "string", "maxLength": 140 },
+        "levelLabel": { "type": "string", "maxLength": 60 },
+        "welcomeTitle": { "type": "string", "maxLength": 100 },
+        "welcomeMessage": { "type": "string", "maxLength": 260 },
+        "thankYouMessage": { "type": "string", "maxLength": 280 },
+        "address": { "type": "string", "maxLength": 280 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "website": { "type": "string", "maxLength": 140 },
+        "operatingHours": { "type": "string", "maxLength": 120 },
+        "headmasterName": { "type": "string", "maxLength": 120 },
+        "headmasterNip": { "type": "string", "maxLength": 60 },
+        "logoUrl": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "schoolName",
+        "welcomeTitle",
+        "welcomeMessage",
+        "thankYouMessage",
+        "address",
+        "phone",
+        "whatsapp",
+        "updatedAt"
+      ]
+    },
+    "VisitorCategory": {
+      "title": "VisitorCategory",
+      "description": "Master kategori pengunjung buku tamu.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "order", "active", "createdAt"]
+    },
+    "VisitPurpose": {
+      "title": "VisitPurpose",
+      "description": "Master tujuan kunjungan buku tamu.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "order", "active", "createdAt"]
+    },
+    "Visitor": {
+      "title": "Visitor",
+      "description": "Direktori pengunjung unik untuk pelacakan riwayat kunjungan.",
+      "type": "object",
+      "properties": {
+        "visitorKey": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 25 },
+        "institution": { "type": "string", "maxLength": 140 },
+        "address": { "type": "string", "maxLength": 260 },
+        "gender": { "type": "string", "enum": ["Laki-laki", "Perempuan"] },
+        "totalVisits": { "type": "number" },
+        "lastVisitAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["visitorKey", "fullName", "phone", "gender", "totalVisits", "lastVisitAt", "createdAt", "updatedAt"]
+    },
+    "Visit": {
+      "title": "Visit",
+      "description": "Catatan kunjungan tamu sekolah dengan nomor antrean otomatis.",
+      "type": "object",
+      "properties": {
+        "queueNumber": { "type": "string", "maxLength": 20, "pattern": "^[A-Z]-[0-9]{3,5}$" },
+        "queueSeq": { "type": "number" },
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "monthKey": { "type": "string", "maxLength": 7, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "visitorKey": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 25 },
+        "institution": { "type": "string", "maxLength": 140 },
+        "address": { "type": "string", "minLength": 3, "maxLength": 260 },
+        "gender": { "type": "string", "enum": ["Laki-laki", "Perempuan"] },
+        "categoryId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "purposeId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "purposeName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "personToMeet": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "notes": { "type": "string", "minLength": 3, "maxLength": 600 },
+        "hasPhoto": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["menunggu", "diterima", "selesai"] },
+        "adminNotes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "queueNumber",
+        "queueSeq",
+        "dateKey",
+        "monthKey",
+        "visitorKey",
+        "fullName",
+        "phone",
+        "institution",
+        "address",
+        "gender",
+        "categoryId",
+        "categoryName",
+        "purposeId",
+        "purposeName",
+        "personToMeet",
+        "notes",
+        "hasPhoto",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VisitPhoto": {
+      "title": "VisitPhoto",
+      "description": "Thumbnail foto pengunjung terkompresi (JPEG data URL) terpisah dari dokumen kunjungan.",
+      "type": "object",
+      "properties": {
+        "dataUrl": { "type": "string", "maxLength": 75000 },
+        "mimeType": { "type": "string", "enum": ["image/jpeg"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dataUrl", "mimeType", "createdAt"]
+    },
+    "QueueCounter": {
+      "title": "QueueCounter",
+      "description": "Penghitung nomor antrean otomatis harian.",
+      "type": "object",
+      "properties": {
+        "dateKey": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "lastNumber": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateKey", "lastNumber", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Log audit aktivitas administrator yang bersifat immutable.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorName": { "type": "string", "maxLength": 120 },
+        "actorRole": { "type": "string", "enum": ["super_admin", "admin_tu"] },
+        "action": { "type": "string", "maxLength": 60 },
+        "targetType": { "type": "string", "maxLength": 50 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorName", "actorRole", "action", "targetType", "targetId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Profil pengguna admin dan tata usaha."
+    },
+    "/staff_invites/{inviteKey}": {
+      "schema": { "$ref": "#/entities/StaffInvite" },
+      "description": "Undangan email staf admin untuk aktivasi peran otomatis."
+    },
+    "/school_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SchoolSetting" },
+      "description": "Pengaturan identitas sekolah (dokumen 'public')."
+    },
+    "/visitor_categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/VisitorCategory" },
+      "description": "Daftar kategori pengunjung buku tamu."
+    },
+    "/visit_purposes/{purposeId}": {
+      "schema": { "$ref": "#/entities/VisitPurpose" },
+      "description": "Daftar tujuan kunjungan buku tamu."
+    },
+    "/visitors/{visitorId}": {
+      "schema": { "$ref": "#/entities/Visitor" },
+      "description": "Direktori pengunjung unik dan ringkasan riwayat kunjungan."
+    },
+    "/visits/{visitId}": {
+      "schema": { "$ref": "#/entities/Visit" },
+      "description": "Seluruh catatan kunjungan buku tamu."
+    },
+    "/visit_photos/{visitId}": {
+      "schema": { "$ref": "#/entities/VisitPhoto" },
+      "description": "Foto thumbnail pengunjung yang terpisah dari data kunjungan utama."
+    },
+    "/queue_counters/{dateKey}": {
+      "schema": { "$ref": "#/entities/QueueCounter" },
+      "description": "Penghitung nomor antrean otomatis per tanggal."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Log audit aktivitas admin (append-only)."
+    }
+  }
+}

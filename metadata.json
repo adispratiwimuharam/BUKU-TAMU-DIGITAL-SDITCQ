@@ -1,0 +1,6 @@
+{
+  "name": "Buku Tamu Digital Cahaya Qurani",
+  "description": "Sistem Buku Tamu Digital resmi SDIT/SMPIT Cahaya Qurani untuk pencatatan kunjungan, antrean otomatis, manajemen tamu, grafik statistik, ekspor Excel & PDF, dan QR Code.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
